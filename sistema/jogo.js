@@ -168,7 +168,7 @@ function selecionarTurno(turno) {
     }
 }
 
-function enviarEscolha() {
+function confirmarEscolha() {
     const horarioExato = document.getElementById("horario-exato").value.trim();
     const status = document.getElementById("status-envio");
     const btnEnviar = document.getElementById("btn-enviar");
@@ -178,20 +178,7 @@ function enviarEscolha() {
         return;
     }
 
-    btnEnviar.disabled = true;
-    btnEnviar.innerText = "Enviando...";
-    status.innerText = "Mandando sua resposta... 💌";
-
-    enviarRespostaParaGmail(
-        turnoEscolhido,
-        horarioExato,
-        function() {
-            btnEnviar.style.display = "none";
-            status.innerText = "Combinado, até depois! ❤️";
-        },
-        function() {
-            btnEnviar.style.display = "none";
-            status.innerText = "Combinado, até depois! ❤️";
-        }
-    );
+    const textoHorario = horarioExato ? ` (${horarioExato})` : "";
+    btnEnviar.style.display = "none";
+    status.innerText = `Combinado, até depois! ❤️ Agora me manda lá no Discord que você escolheu: ${turnoEscolhido}${textoHorario} 🎮`;
 }
