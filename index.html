@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você ❤️</title>
+    <link rel="stylesheet" href="design/estilo.css">
+</head>
+<body>
+
+    <!-- Controle de Zoom fixo no canto superior direito -->
+    <div class="zoom-controle">
+        <button type="button" class="btn-zoom" onclick="alterarZoom(-0.1)" aria-label="Diminuir zoom">-</button>
+        <span class="zoom-label">Zoom</span>
+        <button type="button" class="btn-zoom" onclick="alterarZoom(0.1)" aria-label="Aumentar zoom">+</button>
+    </div>
+
+    <div id="zoom-wrapper">
+        <div class="container">
+
+            <!-- TELA 0: Trava de Acesso Exclusivo (1 pessoa) -->
+            <div id="lock-screen">
+                <h1>Acesso Privado 🔒</h1>
+                <p>Esse mini-jogo foi feito exclusivamente para uma pessoa especial. Digite o código secreto que eu te mandei para entrar:</p>
+                <input type="text" id="codigo-acesso" class="input-horario" placeholder="Digite o código secreto..." autocomplete="off">
+                <p id="erro-acesso" class="aviso-negacao"></p>
+                <button type="button" class="btn" onclick="verificarAcesso()">Desbloquear ❤️</button>
+            </div>
+
+            <!-- TELA 1: Saudação automática pelo horário -->
+            <div id="intro-screen" style="display: none;">
+                <h1 id="greeting">Carregando...</h1>
+                <p>Espero de verdade que você esteja bem hoje. Fiz um mini-desafio rápido pra você desbloquear uma coisa que eu queria te dizer.</p>
+                <button class="btn" onclick="iniciarJogo()">Começar Desafio ❤️</button>
+            </div>
+
+            <!-- TELA 2: Mini-jogo de clicar nos corações -->
+            <div id="game-screen" style="display: none;">
+                <h2>Capture 5 corações! (<span id="score">0</span>/5)</h2>
+                <p class="subtexto">Clique nos corações que aparecerem na tela:</p>
+                <div id="game-area"></div>
+            </div>
+
+            <!-- TELA 3: Mensagem final -->
+            <div id="final-message">
+                <div class="highlight-box">
+                    <p>
+                        Eu tenho sentido que a gente acabou se afastando um pouco aos poucos, e que a intensidade já não tá a mesma de antes... Mas eu queria que você soubesse que <strong>eu ainda amo muito você</strong> e espero de verdade que a gente possa continuar juntos.
+                    </p>
+                    <p>
+                        Eu te acho uma garota incrível exatamente do jeito que você é. E nas piores situações em que você se encontrar, eu quero poder estar do seu lado e te ajudar em cada uma delas.
+                    </p>
+                    <p class="convite">
+                        🎮 Bora jogar alguma coisa em call hoje, pela tarde ou à noite?
+                    </p>
+                </div>
+
+                <p id="aviso-negacao" class="aviso-negacao"></p>
+
+                <!-- Botões lado a lado -->
+                <div class="botoes-final" id="botoes-decisao">
+                    <button class="btn" onclick="aceitarConvite()">Combinado! ❤️</button>
+                    <button id="btn-nao" class="btn btn-nao" onclick="fugirBotao()">Não nojento</button>
+                </div>
+
+                <!-- Caixa de escolha de horário -->
+                <div id="escolha-horario" class="escolha-box" style="display: none;">
+                    <h3>Qual horário fica melhor pra você? 🎮</h3>
+                    
+                    <div class="opcoes-turno">
+                        <button type="button" class="btn-turno" id="btn-tarde" onclick="selecionarTurno('Pela Tarde 🌤️')">Pela Tarde 🌤️</button>
+                        <button type="button" class="btn-turno" id="btn-noite" onclick="selecionarTurno('À Noite 🌙')">À Noite 🌙</button>
+                    </div>
+
+                    <input type="text" id="horario-exato" class="input-horario" placeholder="Ex: às 15h, ou depois das 20h...">
+                    
+                    <button type="button" id="btn-enviar" class="btn" onclick="enviarEscolha()">Confirmar Horário ❤️</button>
+                    <p id="status-envio" class="status-envio"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sistema/envio.js"></script>
+    <script src="sistema/jogo.js"></script>
+</body>
+</html>
