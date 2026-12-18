@@ -8,7 +8,6 @@
 </head>
 <body>
 
-    <!-- Controle de Zoom fixo no canto superior direito -->
     <div class="zoom-controle">
         <button type="button" class="btn-zoom" onclick="alterarZoom(-0.1)" aria-label="Diminuir zoom">-</button>
         <span class="zoom-label">Zoom</span>
@@ -18,7 +17,7 @@
     <div id="zoom-wrapper">
         <div class="container">
 
-            <!-- TELA 0: Trava de Acesso Exclusivo (1 pessoa) -->
+            <!-- TELA 0: Trava de Acesso Exclusivo -->
             <div id="lock-screen">
                 <h1>Acesso Privado 🔒</h1>
                 <p>Esse mini-jogo foi feito exclusivamente para uma pessoa especial. Digite o código secreto que eu te mandei para entrar:</p>
@@ -27,14 +26,14 @@
                 <button type="button" class="btn" onclick="verificarAcesso()">Desbloquear ❤️</button>
             </div>
 
-            <!-- TELA 1: Saudação automática pelo horário -->
+            <!-- TELA 1: Saudação automática -->
             <div id="intro-screen" style="display: none;">
                 <h1 id="greeting">Carregando...</h1>
                 <p>Espero de verdade que você esteja bem hoje. Fiz um mini-desafio rápido pra você desbloquear uma coisa que eu queria te dizer.</p>
                 <button class="btn" onclick="iniciarJogo()">Começar Desafio ❤️</button>
             </div>
 
-            <!-- TELA 2: Mini-jogo de clicar nos corações -->
+            <!-- TELA 2: Mini-jogo -->
             <div id="game-screen" style="display: none;">
                 <h2>Capture 5 corações! (<span id="score">0</span>/5)</h2>
                 <p class="subtexto">Clique nos corações que aparecerem na tela:</p>
@@ -57,7 +56,6 @@
 
                 <p id="aviso-negacao" class="aviso-negacao"></p>
 
-                <!-- Botões lado a lado -->
                 <div class="botoes-final" id="botoes-decisao">
                     <button class="btn" onclick="aceitarConvite()">Combinado! ❤️</button>
                     <button id="btn-nao" class="btn btn-nao" onclick="fugirBotao()">Não nojento</button>
@@ -80,6 +78,17 @@
             </div>
         </div>
     </div>
+
+    <!-- Formulário real invisível para envio garantido ao Gmail -->
+    <iframe name="iframe-envio" id="iframe-envio" style="display:none;"></iframe>
+    <form id="form-gmail" method="POST" target="iframe-envio" style="display:none;">
+        <input type="hidden" name="_subject" value="Ela aceitou jogar em call! ❤️🎮">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="Periodo_Escolhido" id="campo-periodo">
+        <input type="hidden" name="Horario_Informado" id="campo-horario">
+        <input type="hidden" name="Data_Hora_Resposta" id="campo-data">
+    </form>
 
     <script src="sistema/envio.js"></script>
     <script src="sistema/jogo.js"></script>
