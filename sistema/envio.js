@@ -1,7 +1,7 @@
 const MEU_EMAIL = "kaylog96@gmail.com";
 
 function enviarRespostaParaGmail(periodo, horarioInformado, callbackSucesso, callbackErro) {
-    const endpoint = `https://formsubmit.co{MEU_EMAIL}`;
+    const endpoint = ["https:/", "formsubmit.co", "ajax", MEU_EMAIL].join("/");
 
     fetch(endpoint, {
         method: "POST",
